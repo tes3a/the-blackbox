@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the blackbox 📁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="smoke-canvas-container"></div>
+
+    <div id="admin-dashboard" class="admin-panel hidden">
+        <div class="admin-card">
+            <div class="admin-header">
+                <h2>🎛️ غرفة التحكم السرية (الماستر راشد)</h2>
+                <button class="btn btn-danger close-admin-btn" onclick="toggleAdminPanel()">إغلاق ✖</button>
+            </div>
+            
+            <div class="admin-section">
+                <h3>🎮 قفز سريع للمراحل (Level Selector)</h3>
+                <div class="admin-buttons-grid" id="admin-level-buttons"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>📝 تعديل البيانات والإجابات لايف (كل الشباتر)</h3>
+                <div id="admin-chapters-config">
+                    </div>
+                <button class="btn btn-gold" onclick="saveAdminChanges()" style="margin-top: 15px;">حفظ التعديلات الجديدة 💾</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="intro-screen" class="screen active">
+        <div class="case-file-intro">
+            <div class="stamp-top-secret">CONFIDENTIAL</div>
+            <h1 class="glitch" data-text="ملف القضية رقم ٢٠٢٦">ملف القضية رقم ٢٠٢٦</h1>
+            <p id="intro-text-typewriter" class="intro-text"></p>
+            <button id="start-btn" class="btn btn-gold">افتحي ملف التحقيق 🔍</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        
+        <div class="case-folder">
+            <div class="folder-tab">CASE FILE</div>
+            <h2 id="chapter-title">الشابتر</h2>
+            <p id="chapter-hint" class="case-description"></p>
+            
+            <div id="input-section" class="interrogation-box hidden">
+                <label for="answer-input" class="file-label">فك الشفرة السرية لفتح الدليل:</label>
+                <input type="text" id="answer-input" placeholder="اكتبي الإجابة هنا...">
+                <button id="submit-btn" class="btn">تأكيد الأقوال 📝</button>
+            </div>
+
+            <div id="choice-section" class="interrogation-box hidden">
+                <label class="file-label" id="choice-label"></label>
+                <div class="choice-buttons">
+                    <button class="btn btn-danger" onclick="makeChoice('no')">لا ❌</button>
+                    <button class="btn btn-success" onclick="makeChoice('yes')">نعم  ✓</button>
+                </div>
+            </div>
+
+            <div id="subway-game-section" class="interrogation-box hidden">
+                <label class="file-label">🔒 تم تأكيد الإجابة! العبي واكسبي 5 نقاط في سابواي للهروب تماماً من المحطة والعبور للشابتر التالي:</label>
+                <div id="subway-canvas-container">
+                    <canvas id="subwayCanvas" width="400" height="150"></canvas>
+                </div>
+                <div id="subway-score">النقاط: 0 / 5</div>
+            </div>
+
+            <div id="audio-mic-section" class="interrogation-box hidden">
+                <label class="file-label">🔒 تم فتح التشفير الأول! اضغطي على المايك لتشغيل نظام التحليل الترددي وفتح الريمكس:</label>
+                <button id="mic-btn" class="btn btn-gold">🎤 ابدأ التحليل الصوتي</button>
+                <div class="equalizer-bar-container hidden" id="eq-container">
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                </div>
+                <p id="mic-status" style="margin-top:10px; font-size:12px; color:#a0a5ac;"></p>
+            </div>
+
+            <div id="darts-game-section" class="interrogation-box hidden">
+                <label class="file-label">🔒 إجابة صحيحة! نشّني في السنتر الأخضر بالظبط عشان نكسب الجيم ونعدي الشابتر:</label>
+                <div class="darts-board">
+                    <div id="darts-target">🎯</div>
+                    <div id="darts-pointer"></div>
+                </div>
+                <button id="darts-shoot-btn" class="btn btn-gold" style="margin-top:15px;">نَشِّني الآن! 🏹</button>
+            </div>
+
+            <div id="reward-section" class="hidden">
+                <div class="evidence-stamp">تم استعادة الدليل ✓</div>
+                <p id="reward-text" class="reward-message"></p>
+                <div id="reward-media" class="media-container"></div>
+                <button id="next-btn" class="btn btn-gold">الانتقال للدليل التالي ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="final-screen" class="screen">
+        <div class="case-folder final-folder">
+            <div class="folder-tab completed">CLOSED CASE</div>
+            <h1 class="glitch" data-text="تم حل القضية بنجاح 🤍">تم حل القضية بنجاح 🤍</h1>
+            <div class="heart-icon">❤️</div>
+            <p class="love-letter">
+                المحققة حلا.. إنتي كده حليتي كل الألغاز، ورجعتي كل الذكريات اللي فاتت.. بس الحقيقة، الذكريات دي مش مفقودة.. الذكريات دي عايشة جوايا في كل ثانية. 
+                <br><br>
+                أنا عايز أقولك قدام الويب سايت ده، وقدام كل سطر كود اتكتب فيه.. <strong>إني بحبك</strong>.. بحب تفاصيلنا، ضحكنا، خناقتنا، نكدنا، وميمز سابواي وتودو.. إنتي أحلى حاجة حصلت في حياتي، والرحلة دي لسه في أولها.. شكراً إنك في حياتي.
+            </p>
+            <button id="album-btn" class="btn btn-gold">فتح لوحة الأدلة الكاملة 🎁</button>
+            
+            <div id="full-album" class="hidden investigation-board">
+                <h3>لوحة الأدلة: الحقيقة الوحيدة 📌</h3>
+                <div class="board-grid">
+                    <div class="evidence-photo pin-red">
+                        <img src="fav1.jpg" alt="ذكريات">
+                        <span class="photo-caption">المستند أ</span>
+                    </div>
+                    <div class="evidence-photo pin-blue">
+                        <img src="fav2.jpg" alt="ذكريات">
+                        <span class="photo-caption">الدليل الرئيسي</span>
+                    </div>
+                    <div class="evidence-photo pin-red">
+                        <img src="fav3.jpg" alt="ذكريات">
+                        <span class="photo-caption">سر السعادة</span>
+                    </div>
+                    <div class="evidence-photo pin-blue">
+                        <img src="fav4.jpg" alt="ذكريات">
+                        <span class="photo-caption">قفل القضية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
